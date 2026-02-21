@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Things to Do | ombande Tours And Travel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles (Reused from Homepage) */
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .logo-img {
+        height: 80px; /* Adjust as needed */
+        width: auto;
+    }
+    
+    .logo-text {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        text-decoration: none;
+    }
+    
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+    }
+
+    .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Hero Section */
+        .activities-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('line.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .activities-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .activities-hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Filter Bar */
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: -30px auto 50px;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .filter-group {
+            margin-bottom: 0;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Activities Grid */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .activity-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .activity-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .activity-card:hover .activity-img img {
+            transform: scale(1.1);
+        }
+        
+        .activity-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .activity-info {
+            padding: 20px;
+        }
+        
+        .activity-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .activity-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .activity-rating {
+            color: #f39c12;
+        }
+        
+        .activity-desc {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .activity-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        /* Categories Section */
+        .categories {
+            background: #f9f9f9;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .category-card:hover h3 {
+            color: white;
+        }
+        
+        .category-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .category-card:hover .category-icon {
+            color: white;
+        }
+        
+        .category-card h3 {
+            color: var(--dark);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(0, 0, 0, 0.05);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .activities-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+   <header>
+    <div class="container">
+        <nav>
+            <div class="logo-container">
+                <img src="logo4.png" alt="Ombande Tours & Travel Logo" class="logo-img">
+                <a class="logo">Ombande Tours & <span>Travel</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="thingstodo.html" class="active">Things to do</a></li>
+                <li><a href="adventure.html">Explore</a></li>
+                <li><a href="traveltips.html">Travel Tips</a></li>
+                <li><a href="about.html">About</a></li> 
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+    <!-- Hero Section -->
+    <section class="activities-hero">
+        <div class="container">
+            <div class="activities-hero-content">
+                <h1>Amazing Experiences Await</h1>
+                <p>Discover handpicked activities, tours, and unique experiences to make your trip unforgettable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities">
+        <div class="container">
+            <h2 class="section-title">Offered Activities</h2>
+            <div class="activities-grid">
+                <!-- Activity 1 -->
+                <div class="activity-card">
+                    <div class="activity-img">
+                        <img src="Marin.jpg">
+                        <span class="activity-badge">Bestseller</span>
+                    </div>
+                    <div class="activity-info">
+                        <h3>Marine Dune Day Combo</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Namib Desert, Atlantic Ocean</span>
+                            <span class="activity-rating">
+                                <i class="fas fa-star"></i> 4.8 (124)
+                            </span>
+                        </div>
+                        <p class="activity-desc">A full-day adventure combining a morning boat cruise in the ocean, followed by an exciting 4x4 dune drive in the afternoon to Sandwich Harbour.</p>
+                        <div class="activity-price">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 2 -->
+                <div class="activity-card">
+                    <div class="activity-img">
+                        <img src="kayakdune.jpg" alt="Kayak Dune Day Combo">
+                        <span class="activity-badge">New</span>
+                    </div>
+                    <div class="activity-info">
+                        <h3>Kayak Dune Day Combo</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Walvis Bay, Atlantic Ocean</span>
+                            <span class="activity-rating">
+                                <i class="fas fa-star"></i> 5.0 (89)
+                            </span>
+                        </div>
+                        <p class="activity-desc">Start the day paddling in a kayak among seals and birds in a calm bay, then head out on a thrilling 4x4 drive through the coastal dunes and desert landscapes.</p>
+                        <div class="activity-price">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 3 -->
+                <div class="activity-card">
+                    <div class="activity-img">
+                        <img src="boat.jpg" alt="Marine Tours">
+                        
+                    </div>
+                    <div class="activity-info">
+                        <h3>Marine Tours</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Walvis Bay, Atlantic Ocean</span>
+                            <span class="activity-rating">
+                                <i class="fas fa-star"></i> 4.9 (56)
+                            </span>
+                        </div>
+                        <p class="activity-desc">A scenic boat cruise offering close-up encounters with dolphins, seals, pelicans, and sometimes whales, while enjoying light snacks and drinks on board.</p>
+                        <div class="activity-price">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 4 -->
+                <div class="activity-card">
+                    <div class="activity-img">
+                        <img src="Bird.jpg">
+                    </div>
+                    <div class="activity-info">
+                        <h3>Birdwatching</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Walvis Bay, Atlantic Coast</span>
+                            <span class="activity-rating">
+                                <i class="fas fa-star"></i> 4.7 (92)
+                            </span>
+                        </div>
+                        <p class="activity-desc">A guided experience through wetlands and coastal areas to observe a wide variety of local and migratory bird species, ideal for nature lovers and photographers.</p>
+                        <div class="activity-price">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 5 -->
+                <div class="activity-card">
+                    <div class="activity-img">
+                        <img src="vroom.jpg" alt="Dune Drive (Sandwich Harbour)">
+                        <span class="activity-badge">Popular</span>
+                    </div>
+                    <div class="activity-info">
+                        <h3>Dune Drive (Sandwich Harbour)</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Walvis Bay, Atlantic Coast </span>
+                            <span class="activity-rating">
+                                <i class="fas fa-star"></i> 4.9 (112)
+                            </span>
+                        </div>
+                        <p class="activity-desc">A guided 4x4 off-road trip through towering dunes to the famous Sandwich Harbour lagoon where the Atlantic Ocean meets the Namib Desert, offering stunning views.</p>
+                        <div class="activity-price">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity 6 -->
+                <div class="activity-card">
+                    <div class="activity-img">
+                        <img src="sos.jpg" alt="Hiking Tour">
+                       
+                    </div>
+                    <div class="activity-info">
+                        <h3>Sosussvlei</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Walvis Bay, Namib Desert</span>
+                            <span class="activity-rating">
+                                <i class="fas fa-star"></i> 4.8 (78)
+                            </span>
+                        </div>
+                        <p class="activity-desc">Full-day guided hike through scenic trails with picnic lunch.</p>
+                        <div class="activity-price">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready for Your Next Adventure?</h2>
+            <p>Contact our team to make your bookings and explore with us.</p>
+            <a href="contact.html" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1 -->
+                <div class="footer-column">
+                    <h3>ombandetoursandtravel</h3>
+                    <p>Making travel planning easy and enjoyable since 2023.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16VFgkQS5G/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/ombande_tours._/"><i class="fab fa-instagram"></i></a> 
+                    </div>
+                </div> 
+                <!-- Column 2 -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        
+                    </ul>
+                </div>
+                <!-- Column 3 -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>          
+                <!-- Column 4 -->
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Walvis bay Waterfront (Atlantic street) board walk</li>
+                        <li><i class="fas fa-phone"></i> +264 81 8569 461</li>
+                        <li><i class="fas fa-envelope"></i>ombandetoursandtravel@gmail.com</li>
+                    </ul>
+                </div>
+            </div>   
+            <div class="footer-bottom">
+                <p>&copy; 2023 ombandetoursandtravel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple filter functionality (would connect to backend in real implementation)
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterSelects = document.querySelectorAll('.filter-group select');
+            
+            filterSelects.forEach(select => {
+                select.addEventListener('change', function() {
+                    // In a real implementation, this would filter the activities
+                    console.log(`Filter by ${this.id}: ${this.value}`);
+                });
+            });
+            
+            // Category cards clickable
+            const categoryCards = document.querySelectorAll('.category-card');
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // In a real implementation, this would filter by category
+                    const category = this.querySelector('h3').textContent;
+                    console.log(`Filter by category: ${category}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

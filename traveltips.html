@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Tips | ombande Tours And Travel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles (Reused from Homepage) */
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .logo-img {
+        height: 80px; /* Adjust as needed */
+        width: auto;
+    }
+    
+    .logo-text {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        text-decoration: none;
+    }
+    
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+    }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Hero Section */
+        .tips-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('travel.avif');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .tips-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .tips-hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Tips Categories */
+        .categories {
+            background: white;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .category-card:hover h3,
+        .category-card:hover .category-icon {
+            color: white;
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        /* Essential Tips Section */
+        .essential-tips {
+            background: #f9f9f9;
+        }
+        
+        .tips-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .tip-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tip-question {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .tip-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .tip-item.active .tip-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .tip-answer ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .tip-answer ul li {
+            margin-bottom: 8px;
+        }
+        
+        /* Packing Lists */
+        .packing-lists {
+            background: white;
+        }
+        
+        .packing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .packing-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .packing-card h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .packing-card ul {
+            list-style: none;
+        }
+        
+        .packing-card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .packing-card ul li:before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Seasonal Tips */
+        .seasonal-tips {
+            background: #f9f9f9;
+        }
+        
+        .season-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .season-tab {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .season-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .season-content {
+            display: none;
+        }
+        
+        .season-content.active {
+            display: block;
+        }
+        
+        /* Travel Resources */
+        .resources {
+            background: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .resource-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .tips-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .season-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .season-tab {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+     <header>
+    <div class="container">
+        <nav>
+            <div class="logo-container">
+                <img src="logo4.png" alt="Ombande Tours & Travel Logo" class="logo-img">
+                <a class="logo">Ombande Tours & <span>Travel</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="thingstodo.html">Things to Do</a></li>
+                <li><a href="adventure.html">Explore</a></li>
+                <li><a href="traveltips.html" class="active">Travel Tips</a></li>
+                <li><a href="about.html">About</a></li> 
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="tips-hero">
+        <div class="container">
+            <div class="tips-hero-content">
+                <h1>Smart Traveler's Guide</h1>
+                <p>Expert advice to help you travel smarter, safer, and more comfortably.</p>
+                <a href="#essential-tips" class="btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Travel Tip Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="scrollToSection('essential-tips')">
+                    <div class="category-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>Essential Tips</h3>
+                </div>
+                
+                <div class="category-card" onclick="scrollToSection('packing-lists')">
+                    <div class="category-icon">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <h3>Packing Lists</h3>
+                </div>
+                
+                <div class="category-card" onclick="scrollToSection('seasonal-tips')">
+                    <div class="category-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Seasonal Advice</h3>
+                </div>
+                
+                <div class="category-card" onclick="scrollToSection('resources')">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Travel Resources</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Essential Tips Section -->
+    <section class="essential-tips" id="essential-tips">
+        <div class="container">
+            <h2 class="section-title">Essential Travel Tips</h2>
+            <div class="tips-accordion">
+                <!-- Tip 1 -->
+                <div class="tip-item">
+                    <div class="tip-question">
+                        <span>Passport & Visa Requirements</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="tip-answer">
+                        <p>Ensure your travel documents are in order well before your trip:</p>
+                        <ul>
+                            <li>Check your passport expiration date (many countries require 6 months validity)</li>
+                            <li>Research visa requirements for your destination</li>
+                            <li>Make copies of important documents (physical and digital backups)</li>
+                            <li>Consider travel insurance that covers document replacement</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Tip 2 -->
+                <div class="tip-item">
+                    <div class="tip-question">
+                        <span>Money & Budgeting</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="tip-answer">
+                        <p>Smart financial planning for stress-free travel:</p>
+                        <ul>
+                            <li>Notify your bank of travel plans to avoid card blocks</li>
+                            <li>Carry multiple payment methods (cards, cash, digital wallets)</li>
+                            <li>Research local currency and exchange rates</li>
+                            <li>Use apps like XE Currency for real-time conversions</li>
+                            <li>Set a daily budget and track expenses</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Tip 3 -->
+                <div class="tip-item">
+                    <div class="tip-question">
+                        <span>Health & Safety</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="tip-answer">
+                        <p>Stay healthy and safe during your travels:</p>
+                        <ul>
+                            <li>Check recommended vaccinations for your destination</li>
+                            <li>Pack a basic first-aid kit with essential medications</li>
+                            <li>Research local emergency numbers</li>
+                            <li>Be aware of common scams in tourist areas</li>
+                            <li>Register with your embassy if traveling to high-risk areas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Tip 4 -->
+                <div class="tip-item">
+                    <div class="tip-question">
+                        <span>Transportation Tips</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="tip-answer">
+                        <p>Navigate transportation systems like a pro:</p>
+                        <ul>
+                            <li>Download offline maps and transportation apps before you go</li>
+                            <li>Learn basic public transit etiquette for your destination</li>
+                            <li>Research taxi fares or ride-hailing options to avoid overpaying</li>
+                            <li>Consider purchasing transit passes for longer stays</li>
+                            <li>Always have your hotel's address in the local language</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Tip 5 -->
+                <div class="tip-item">
+                    <div class="tip-question">
+                        <span>Cultural Etiquette</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="tip-answer">
+                        <p>Respect local customs and traditions:</p>
+                        <ul>
+                            <li>Research appropriate dress codes for religious sites</li>
+                            <li>Learn a few basic phrases in the local language</li>
+                            <li>Understand tipping customs (varies widely by country)</li>
+                            <li>Be mindful of photography restrictions</li>
+                            <li>Observe how locals behave in social situations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packing Lists Section -->
+    <section class="packing-lists" id="packing-lists">
+        <div class="container">
+            <h2 class="section-title">Smart Packing Lists</h2>
+            <div class="packing-grid">
+                <!-- List 1 -->
+                <div class="packing-card">
+                    <h3>Essentials for Every Trip</h3>
+                    <ul>
+                        <li>Passport & copies</li>
+                        <li>Travel insurance documents</li>
+                        <li>Credit/debit cards + backup cash</li>
+                        <li>Universal power adapter</li>
+                        <li>Portable charger</li>
+                        <li>Reusable water bottle</li>
+                        <li>Basic first aid kit</li>
+                        <li>Copies of important documents</li>
+                    </ul>
+                </div>
+                
+                <!-- List 2 -->
+                <div class="packing-card">
+                    <h3>Tech Gear</h3>
+                    <ul>
+                        <li>Smartphone + charger</li>
+                        <li>Camera (if not using phone)</li>
+                        <li>Tablet/laptop (if needed)</li>
+                        <li>Headphones</li>
+                        <li>Portable WiFi hotspot</li>
+                        <li>Extra memory cards</li>
+                        <li>Waterproof phone case</li>
+                        <li>Power strip (for multiple devices)</li>
+                    </ul>
+                </div>
+                
+                <!-- List 3 -->
+                <div class="packing-card">
+                    <h3>Clothing (Adapt to Climate)</h3>
+                    <ul>
+                        <li>Versatile, mix-and-match outfits</li>
+                        <li>Comfortable walking shoes</li>
+                        <li>Light jacket or sweater</li>
+                        <li>Rain gear (if applicable)</li>
+                        <li>Swimwear (if applicable)</li>
+                        <li>Sleepwear</li>
+                        <li>Hat for sun protection</li>
+                        <li>Scarf/shawl (multi-purpose)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Tips Section -->
+    <section class="seasonal-tips" id="seasonal-tips">
+        <div class="container">
+            <h2 class="section-title">Seasonal Travel Advice</h2>
+            
+            <div class="season-tabs">
+                <button class="season-tab active" data-season="summer">Summer</button>
+                <button class="season-tab" data-season="winter">Winter</button>
+                <button class="season-tab" data-season="spring">Spring</button>
+                <button class="season-tab" data-season="fall">Fall</button>
+            </div>
+            
+            <div class="season-content active" id="summer">
+                <h3>Summer Travel Tips</h3>
+                <ul>
+                    <li><strong>Stay hydrated:</strong> Always carry water and drink regularly in hot climates</li>
+                    <li><strong>Sun protection:</strong> Use high SPF sunscreen, wear hats and UV-protective clothing</li>
+                    <li><strong>Beat the crowds:</strong> Visit popular sites early morning or late afternoon</li>
+                    <li><strong>Dress appropriately:</strong> Light, breathable fabrics in light colors</li>
+                    <li><strong>Watch for heat exhaustion:</strong> Know the symptoms and take breaks in AC</li>
+                </ul>
+            </div>
+            
+            <div class="season-content" id="winter">
+                <h3>Winter Travel Tips</h3>
+                <ul>
+                    <li><strong>Layer clothing:</strong> Thermal base layers, insulating middle, waterproof outer</li>
+                    <li><strong>Footwear matters:</strong> Waterproof boots with good traction for snow/ice</li>
+                    <li><strong>Keep devices charged:</strong> Cold drains batteries faster</li>
+                    <li><strong>Check road conditions:</strong> Especially if driving in snowy areas</li>
+                    <li><strong>Embrace indoor activities:</strong> Museums, thermal baths, local cafes</li>
+                </ul>
+            </div>
+            
+            <div class="season-content" id="spring">
+                <h3>Spring Travel Tips</h3>
+                <ul>
+                    <li><strong>Pack for variable weather:</strong> Light layers and rain gear</li>
+                    <li><strong>Enjoy shoulder season:</strong> Fewer crowds and lower prices</li>
+                    <li><strong>Allergy preparedness:</strong> Bring medications if pollen-sensitive</li>
+                    <li><strong>Festival season:</strong> Research local spring festivals</li>
+                    <li><strong>Wildlife watching:</strong> Great time for bird migrations and blooms</li>
+                </ul>
+            </div>
+            
+            <div class="season-content" id="fall">
+                <h3>Fall Travel Tips</h3>
+                <ul>
+                    <li><strong>Enjoy foliage seasons:</strong> Research peak times for your destination</li>
+                    <li><strong>Layer clothing:</strong> Cool mornings, warm afternoons</li>
+                    <li><strong>Harvest experiences:</strong> Vineyard tours, food festivals</li>
+                    <li><strong>Shoulder season benefits:</strong> Summer crowds gone, winter prices not yet in effect</li>
+                    <li><strong>Daylight changes:</strong> Be aware of earlier sunsets</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <h2 class="section-title">Helpful Travel Resources</h2>
+            <div class="resources-grid">
+                <!-- Resource 1 -->
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Visa Requirements</h3>
+                    <p>Check visa requirements for any destination</p>
+                   
+                </div>
+                
+                <!-- Resource 2 -->
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>Vaccination Info</h3>
+                    <p>CDC travel health recommendations</p>
+                    
+                </div>
+                
+                <!-- Resource 3 -->
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Currency Converter</h3>
+                    <p>Real-time exchange rates</p>
+                    
+                </div>
+                
+                <!-- Resource 4 -->
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Offline Maps</h3>
+                    <p>Download maps for navigation without data</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Plan Your Trip?</h2>
+            <p>Use our expert tips to create your perfect travel itinerary.</p>
+            <a href="thingstodo.html" class="btn">Explore Activities</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1 -->
+                <div class="footer-column">
+                    <h3>ombandetoursandtravel</h3>
+                    <p>Making travel planning easy and enjoyable since 2023.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16VFgkQS5G/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/ombande_tours._/"><i class="fab fa-instagram"></i></a> 
+                    </div>
+                </div> 
+                <!-- Column 2 -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        
+                    </ul>
+                </div>
+                <!-- Column 3 -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>          
+                <!-- Column 4 -->
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Walvis bay Waterfront (Atlantic street) board walk</li>
+                        <li><i class="fas fa-phone"></i> +264 81 8569 461</li>
+                        <li><i class="fas fa-envelope"></i>ombandetoursandtravel@gmail.com</li>
+                    </ul>
+                </div>
+            </div>   
+            <div class="footer-bottom">
+                <p>&copy; 2023 ombandetoursandtravel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Accordion functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tip accordion
+            const tipItems = document.querySelectorAll('.tip-item');
+            
+            tipItems.forEach(item => {
+                const question = item.querySelector('.tip-question');
+                
+                question.addEventListener('click', function() {
+                    // Close other open items
+                    tipItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Seasonal tabs
+            const seasonTabs = document.querySelectorAll('.season-tab');
+            
+            seasonTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const season = this.getAttribute('data-season');
+                    
+                    // Update active tab
+                    seasonTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active content
+                    document.querySelectorAll('.season-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(season).classList.add('active');
+                });
+            });
+            
+            // Category card scrolling
+            window.scrollToSection = function(sectionId) {
+                document.getElementById(sectionId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Gallery | Ombande Tours and Travel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .logo-img {
+        height: 80px; /* Adjust as needed */
+        width: auto;
+    }
+    
+    .logo-text {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        text-decoration: none;
+    }
+    
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+    }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+    .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Hero Section */
+        .adventure-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('pic.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .adventure-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .adventure-hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        /* Filter Controls */
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Adventure Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-media {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .video-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover .play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            padding-top: 40px;
+        }
+        
+        .gallery-caption h3 {
+            margin-bottom: 5px;
+        }
+        
+        .gallery-caption p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Modal for enlarged view */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin-top: 5vh;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Adventure Types Section */
+        .adventure-types {
+            background: #f9f9f9;
+        }
+        
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .type-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .type-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .type-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .type-card:hover .type-img img {
+            transform: scale(1.1);
+        }
+        
+        .type-info {
+            padding: 20px;
+        }
+        
+        .type-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .type-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .adventure-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+     <header>
+    <div class="container">
+        <nav>
+            <div class="logo-container">
+                <img src="logo4.png" alt="Ombande Tours & Travel Logo" class="logo-img">
+                <a class="logo">Ombande Tours & <span>Travel</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="thingstodo.html">Things to Do</a></li>
+                <li><a href="adventure.html" class="active">Explore</a></li>
+                <li><a href="traveltips.html">Travel Tips</a></li>
+                <li><a href="about.html">About</a></li> 
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    const links = document.querySelectorAll('.nav-links a');
+    
+    links.forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (currentPage === linkPage) {
+            link.classList.add('active');
+        }
+    });
+});
+</script>
+</header>
+
+
+    <!-- Hero Section -->
+    <section class="adventure-hero">
+        <div class="container">
+            <div class="adventure-hero-content">
+                <h1>Thrill Seeker's Paradise</h1>
+                <p>Experience the world's most breathtaking adventures through the eyes of fellow travelers.</p>
+                <a href="#gallery" class="btn btn-accent">Explore Adventures</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Explore Gallery</h2>
+            
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="adventure">Adventure</button>
+                <button class="filter-btn" data-filter="family">Family</button>
+                <button class="filter-btn" data-filter="nature">Nature/Wild Life</button>
+                <button class="filter-btn" data-filter="water">Water Activities</button>
+            </div>
+            
+            <div class="gallery">
+                <!-- Item 1 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="lizard.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Wildlife </h3>
+                        <p>Namib Desert</p>
+                    </div>
+                </div>
+                
+                <!-- Item 2 (Video) -->
+                <div class="gallery-item" data-category="nature">
+                    <div class="video-container">
+                        <video poster="birdsthumbnail.jpg">
+                            <source src="skybirds.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Flying Birds</h3>
+                        <p>Wavis Bay</p>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam1.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Top Dune view</h3>
+                        <p>Namib Desert, Atlantic Coast</p>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="waterbird.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Pelicans</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+                
+                <!-- Item 5 (Video) -->
+                <div class="gallery-item" data-category="winter">
+                    <div class="video-container">
+                        <video poster="pic.jpg">
+                            <source src="desert.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Desert</h3>
+                        <p>Namib Desert</p>
+                    </div>
+                </div>
+                
+                <!-- Item 6 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam3.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Atlantic Coast</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+                
+                <!-- Item 7 -->
+                <div class="gallery-item" data-category="water">
+                    <img src="beach.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Beach Date</h3>
+                        <p>Atlantic Coast</p>
+                    </div>
+                </div>
+                
+                <!-- Item 8 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam2.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Beach</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                 <!-- Item 9 (Video) -->
+                <div class="gallery-item" data-category="adventure">
+                    <div class="video-container">
+                        <video poster="fpdune.jpg">
+                            <source src="fpdrive.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>First Person Dune Drive</h3>
+                        <p>Sandwich Dunes</p>
+                    </div>
+                </div>
+                
+                <!-- Item 10 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam4.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Photography</h3>
+                        <p>Dunes</p>
+                    </div>
+                </div>
+
+                <!-- Item 11 -->
+                <div class="gallery-item" data-category="adventure">
+                    <img src="ocean.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>High Ocean view</h3>
+                        <p>Sandwich Dunes</p>
+                    </div>
+                </div>
+
+                <!-- Item 12 -->
+                <div class="gallery-item" data-category="adventure">
+                    <img src="edrive.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Dune Drives</h3>
+                        <p>Sandwich Dunes</p>
+                    </div>
+                </div>
+
+                <!-- Item 13 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="sunset.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Beautiful  sunsets</h3>
+                        <p>Namib Desert</p>
+                    </div>
+                </div>
+
+                <!-- Item 14 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="lament.avif" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Lament</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 15 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="saltlake.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Salt lake</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                 <!-- Item 16 (Video) -->
+                <div class="gallery-item" data-category="nature">
+                    <div class="video-container">
+                        <video poster="view.jpg">
+                            <source src="sunsetview.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Top Dune Sunset</h3>
+                        <p>Sandwich Dunes</p>
+                    </div>
+                </div>
+                
+
+                <!-- Item 17 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="seagual.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Seagual</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 18 -->
+                <div class="gallery-item" data-category="water">
+                    <img src="yak.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Kayaking</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 19 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="dollop.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Dolphin</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+             <!-- Item 20 (Video) -->
+                <div class="gallery-item" data-category="nature">
+                    <div class="video-container">
+                        <video poster="orixx.webp">
+                            <source src="orixs.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>Orixes</h3>
+                        <p>Dunes</p>
+                    </div>
+                </div>
+
+                <!-- Item 21 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam7.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Caltural</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item  22-->
+                <div class="gallery-item" data-category="water">
+                    <img src="dol.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Dolphin cruises</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 23 (Video) -->
+                <div class="gallery-item" data-category="nature">
+                    <div class="video-container">
+                        <video poster="orixxx.jpg">
+                            <source src="orixx.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3>More Orixes</h3>
+                        <p>Dunes</p>
+                    </div>
+                </div>
+
+                <!-- Item 21 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam8.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Caltural</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 22 -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="marbles .jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Marbles</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 22 -->
+                <div class="gallery-item" data-category="water">
+                    <img src="sealwatching.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Seal Watching</h3>
+                        <p>Walvis Bay</p>
+                    </div>
+                </div>
+
+                <!-- Item 23 -->
+                <div class="gallery-item" data-category="water">
+                    <img src="whale.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Whales</h3>
+                        <p>Atlantic Ocean</p>
+                    </div>
+                </div>
+
+                 <!-- Item 24 -->
+                <div class="gallery-item" data-category="adventure">
+                    <img src="fam9.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Dune Climbing</h3>
+                        <p>Sandwich Dunes</p>
+                    </div>
+                </div>
+
+                 <!-- Item 25 -->
+                <div class="gallery-item" data-category="family">
+                    <img src="fam10.jpg" class="gallery-media">
+                    <div class="gallery-caption">
+                        <h3>Top Dune chilling</h3>
+                        <p>Sandwich Dunes</p>
+                    </div>
+                </div>
+
+                <!-- Item 23 (Video) -->
+                <div class="gallery-item" data-category="water">
+                    <div class="video-container">
+                        <video poster="Bird.jpg">
+                            <source src="birdz.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <div class="gallery-caption">
+                        <h3></h3>
+                        <p>Atlantic Coast</p>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready for Your Next Adventure?</h2>
+            <p>Join our community of thrill-seekers and start planning your epic journey today.</p>
+            <a href="contact.html" class="btn btn-accent">Contact Our Experts</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Column 1 -->
+                <div class="footer-column">
+                    <h3>ombandetoursandtravel</h3>
+                    <p>Making travel planning easy and enjoyable since 2023.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16VFgkQS5G/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/ombande_tours._/"><i class="fab fa-instagram"></i></a> 
+                    </div>
+                </div> 
+                <!-- Column 2 -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        
+                    </ul>
+                </div>
+                <!-- Column 3 -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>          
+                <!-- Column 4 -->
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Walvis bay Waterfront (Atlantic street) board walk</li>
+                        <li><i class="fas fa-phone"></i> +264 81 8569 461</li>
+                        <li><i class="fas fa-envelope"></i>ombandetoursandtravel@gmail.com</li>
+                    </ul>
+                </div>
+            </div>   
+            <div class="footer-bottom">
+                <p>&copy; 2023 ombandetoursandtravel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Gallery Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active filter button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Filter gallery items
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Video play functionality
+            const videoContainers = document.querySelectorAll('.video-container');
+            
+            videoContainers.forEach(container => {
+                const video = container.querySelector('video');
+                const playIcon = container.querySelector('.play-icon');
+                
+                container.addEventListener('click', function() {
+                    if (video.paused) {
+                        video.play();
+                        playIcon.style.display = 'none';
+                    } else {
+                        video.pause();
+                        playIcon.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Modal functionality for images
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById("modalImage");
+            const closeModal = document.getElementsByClassName("close-modal")[0];
+            
+            document.querySelectorAll('.gallery-media[src]').forEach(img => {
+                img.addEventListener('click', function() {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                });
+            });
+            
+            closeModal.onclick = function() { 
+                modal.style.display = "none";
+            }
+            
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
